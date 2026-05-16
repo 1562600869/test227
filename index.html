@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音笔记</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎤 语音笔记</h1>
+            <div class="header-controls">
+                <button id="exportBtn" class="btn btn-secondary">导出TXT</button>
+                <button id="newNoteBtn" class="btn btn-primary">新建笔记</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="recorder-panel">
+                <div class="language-selector">
+                    <label>
+                        <input type="radio" name="language" value="zh-CN" checked> 中文
+                    </label>
+                    <label>
+                        <input type="radio" name="language" value="en-US"> English
+                    </label>
+                </div>
+                
+                <div class="recorder-display">
+                    <div class="status-indicator" id="statusIndicator">● 就绪</div>
+                    <button id="recordBtn" class="record-btn">开始录音</button>
+                </div>
+                
+                <div class="real-time-result">
+                    <h3>实时识别</h3>
+                    <div id="interimResult" class="interim-text"></div>
+                    <div id="finalResult" class="final-text"></div>
+                </div>
+
+                <div class="voice-commands-hint">
+                    <p>💡 语音命令：「删除这条」「新建笔记」「切换英文」「切换中文」</p>
+                </div>
+            </div>
+
+            <div class="search-panel">
+                <input type="text" id="searchInput" placeholder="搜索关键词..." class="search-input">
+                <button id="clearSearchBtn" class="btn btn-small">清除</button>
+            </div>
+
+            <div class="notes-container" id="notesContainer">
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
